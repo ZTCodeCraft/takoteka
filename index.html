@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Такотека — Mexican Gastro Bar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rye&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:       #0D0D0D;
+            --bg-alt:   #161616;
+            --yellow:   #F5C100;
+            --teal:     #0AADBD;
+            --pink:     #E8175D;
+            --white:    #F2F2EC;
+            --muted:    #9A9A92;
+            --border:   #242424;
+            --font-d:   'Rye', serif;
+            --font-b:   'DM Sans', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: var(--font-b);
+            font-weight: 300;
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        /* ─── NAV ─────────────────────────────────────────────────── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.1rem 3.5rem;
+            background: rgba(13,13,13,0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-brand {
+            font-family: var(--font-d);
+            font-size: 1.25rem;
+            color: var(--yellow);
+            text-decoration: none;
+            letter-spacing: 0.04em;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--yellow); }
+
+        .nav-cta {
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #0D0D0D;
+            background: var(--yellow);
+            padding: 0.55rem 1.4rem;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .nav-cta:hover { background: #fff; }
+
+        /* ─── HERO ────────────────────────────────────────────────── */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 9rem 4.5rem 5rem 5rem;
+            background: var(--bg);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Yellow badge with logo using multiply blend */
+        .logo-badge {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: var(--yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 22px;
+            margin-bottom: 2.5rem;
+            flex-shrink: 0;
+        }
+
+        .logo-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-d);
+            font-size: clamp(2.8rem, 4.5vw, 5.2rem);
+            line-height: 1.05;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title em {
+            font-style: normal;
+            color: var(--yellow);
+        }
+
+        .hero-sub {
+            font-size: 1rem;
+            color: var(--muted);
+            max-width: 380px;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero-address {
+            font-size: 0.82rem;
+            color: var(--muted);
+            letter-spacing: 0.05em;
+            margin-bottom: 2.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-address svg { color: var(--yellow); flex-shrink: 0; }
+
+        .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 2.1rem;
+            font-family: var(--font-b);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-fill {
+            background: var(--yellow);
+            color: #0D0D0D;
+        }
+        .btn-fill:hover { background: #fff; }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--white);
+            border: 1px solid var(--border);
+        }
+        .btn-ghost:hover { border-color: var(--yellow); color: var(--yellow); }
+
+        .hero-right {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Gradient bleed from left panel into photo */
+        .hero-right::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; bottom: 0;
+            width: 220px;
+            background: linear-gradient(to right, var(--bg), transparent);
+            z-index: 1;
+        }
+
+        /* ─── MARQUEE STRIP ───────────────────────────────────────── */
+        .marquee-strip {
+            background: var(--yellow);
+            overflow: hidden;
+            padding: 0.9rem 0;
+            white-space: nowrap;
+        }
+
+        .marquee-track {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+
+        .marquee-track span {
+            font-family: var(--font-d);
+            font-size: 0.85rem;
+            letter-spacing: 0.12em;
+            color: #0D0D0D;
+            margin: 0 2rem;
+        }
+
+        .marquee-track span::before {
+            content: '✦';
+            margin-right: 2rem;
+        }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+
+        /* ─── ABOUT ───────────────────────────────────────────────── */
+        .about {
+            background: var(--bg-alt);
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 6rem;
+            align-items: center;
+            padding: 8rem 5rem;
+        }
+
+        .eyebrow {
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--yellow);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section-title {
+            font-family: var(--font-d);
+            font-size: clamp(2rem, 3vw, 3.4rem);
+            line-height: 1.12;
+            color: var(--white);
+        }
+
+        .about-body {
+            font-size: 1rem;
+            color: #B8B8B0;
+            line-height: 1.85;
+        }
+
+        .about-body p { margin-bottom: 1.2rem; }
+        .about-body p:last-of-type { margin-bottom: 0; }
+
+        .stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-val {
+            display: block;
+            font-family: var(--font-d);
+            font-size: 2.4rem;
+            color: var(--yellow);
+            line-height: 1;
+            margin-bottom: 0.35rem;
+        }
+
+        .stat-lbl {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        /* ─── GALLERY ─────────────────────────────────────────────── */
+        .gallery {
+            background: var(--bg);
+            padding: 8rem 4rem;
+        }
+
+        .gallery-hd {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: 380px 380px;
+            gap: 10px;
+        }
+
+        .g-item {
+            overflow: hidden;
+            position: relative;
+            background: #111;
+        }
+
+        .g-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(.25,.46,.45,.94);
+        }
+
+        .g-item:hover img { transform: scale(1.05); }
+
+        /* Featured: tacos tray — spans 2×2 */
+        .g-item:nth-child(1) {
+            grid-column: 1 / 3;
+            grid-row:    1 / 3;
+        }
+
+        /* Cocktails — right col, top */
+        .g-item:nth-child(2) {
+            grid-column: 3;
+            grid-row:    1;
+        }
+
+        /* Chili rice — right col, bottom */
+        .g-item:nth-child(3) {
+            grid-column: 3;
+            grid-row:    2;
+        }
+
+        /* Third row */
+        .gallery-grid-bottom {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .g-item-sm {
+            overflow: hidden;
+            height: 320px;
+            background: #111;
+        }
+
+        .g-item-sm img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(.25,.46,.45,.94);
+        }
+
+        .g-item-sm:hover img { transform: scale(1.05); }
+
+        /* ─── HOURS & CONTACT ─────────────────────────────────────── */
+        .info {
+            background: var(--bg-alt);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            padding: 8rem 5rem;
+        }
+
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2.5rem;
+        }
+
+        .hours-table tr { border-bottom: 1px solid var(--border); }
+
+        .hours-table td {
+            padding: 0.8rem 0;
+            font-size: 0.88rem;
+        }
+
+        .hours-table td:first-child { color: var(--muted); }
+        .hours-table td:last-child  { text-align: right; color: var(--white); }
+
+        .today td { color: var(--yellow) !important; font-weight: 500; }
+        .today td:first-child::after { content: ' ←'; font-size: 0.7rem; }
+
+        .contact-list {
+            margin-top: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .c-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+        }
+
+        .c-icon {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--yellow);
+        }
+
+        .c-detail h4 {
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .c-detail p, .c-detail a {
+            font-size: 0.92rem;
+            color: var(--white);
+            text-decoration: none;
+            line-height: 1.5;
+        }
+
+        .c-detail a:hover { color: var(--yellow); }
+
+        /* ─── FOOTER ──────────────────────────────────────────────── */
+        footer {
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2.2rem 5rem;
+        }
+
+        .footer-brand {
+            font-family: var(--font-d);
+            font-size: 1.1rem;
+            color: var(--yellow);
+        }
+
+        .footer-copy {
+            font-size: 0.72rem;
+            color: var(--muted);
+            letter-spacing: 0.05em;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1.75rem;
+        }
+
+        .footer-social a {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-social a:hover { color: var(--yellow); }
+
+        /* ─── RESPONSIVE ──────────────────────────────────────────── */
+        @media (max-width: 960px) {
+            nav { padding: 1rem 1.5rem; }
+            .nav-links { display: none; }
+
+            .hero { grid-template-columns: 1fr; }
+            .hero-right { display: none; }
+            .hero-left { padding: 8rem 2rem 5rem; }
+            .logo-badge { width: 140px; height: 140px; }
+
+            .about { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+
+            .gallery { padding: 5rem 1.5rem; }
+            .gallery-grid {
+                grid-template-rows: 280px 280px;
+            }
+            .gallery-grid-bottom { grid-template-columns: 1fr; }
+            .g-item-sm { height: 260px; }
+
+            .info { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 4rem; }
+
+            footer {
+                padding: 2rem 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────────────────────────── -->
+<nav>
+    <a class="nav-brand" href="#">TAKOTEKA</a>
+    <ul class="nav-links">
+        <li><a href="#about">За нас</a></li>
+        <li><a href="#gallery">Галерия</a></li>
+        <li><a href="#info">Контакти</a></li>
+    </ul>
+    <a class="nav-cta" href="tel:+359888222323">0888 222 323</a>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────────────────────── -->
+<section class="hero">
+    <div class="hero-left">
+        <div class="logo-badge">
+            <img src="images/logo.jpg" alt="Такотека">
+        </div>
+        <p class="hero-eyebrow">Mexican Gastro Bar &nbsp;·&nbsp; Sofia, Bulgaria</p>
+        <h1 class="hero-title">TACOS<br>&amp; <em>TEQUILA.</em><br>ALL DAY.</h1>
+        <p class="hero-sub">A modern-Mexican gastro bar in the heart of Sofia.</p>
+        <p class="hero-address">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            ул. „Цар Шишман" 22, 1000 Sofia Center
+        </p>
+        <div class="btn-group">
+            <a class="btn btn-fill" href="#info">Намери ни</a>
+            <a class="btn btn-ghost" href="#gallery">Разгледай</a>
+        </div>
+    </div>
+    <div class="hero-right">
+        <img src="images/469198192_18147971239353026_209342086656909687_n.jpg" alt="Tacos at Такотека">
+    </div>
+</section>
+
+<!-- ─── MARQUEE ───────────────────────────────────────────────────────── -->
+<div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+        <span>TACOS</span><span>TEQUILA</span><span>MARGARITAS</span><span>MEZCAL</span>
+        <span>SOFIA</span><span>OPEN EVERY DAY</span><span>NACHOS</span><span>GUACAMOLE</span>
+        <span>TACOS</span><span>TEQUILA</span><span>MARGARITAS</span><span>MEZCAL</span>
+        <span>SOFIA</span><span>OPEN EVERY DAY</span><span>NACHOS</span><span>GUACAMOLE</span>
+    </div>
+</div>
+
+<!-- ─── ABOUT ────────────────────────────────────────────────────────── -->
+<section class="about" id="about">
+    <div>
+        <span class="eyebrow">За нас</span>
+        <h2 class="section-title">Modern.<br>Mexican.<br>Every day.</h2>
+    </div>
+    <div>
+        <div class="about-body">
+            <p>Такотека е модерен мексикански гастро бар в сърцето на София. Tacos &amp; Tequila — all day, every day. Намери ни на ъгъла между добрия вкус и добрата компания.</p>
+            <p>Менюто ни е вдъхновено от автентичната уличната кухня на Мексико — от сочни тако с carnitas и salsa roja, до внимателно подбрани маргарити, текила и мескал коктейли.</p>
+        </div>
+        <div class="stats">
+            <div>
+                <span class="stat-val">7</span>
+                <span class="stat-lbl">дни в седмицата</span>
+            </div>
+            <div>
+                <span class="stat-val">12–23</span>
+                <span class="stat-lbl">работно време</span>
+            </div>
+            <div>
+                <span class="stat-val">∞</span>
+                <span class="stat-lbl">маргарити</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── GALLERY ──────────────────────────────────────────────────────── -->
+<section class="gallery" id="gallery">
+    <div class="gallery-hd">
+        <span class="eyebrow">Галерия</span>
+        <h2 class="section-title">Храна, която говори сама.</h2>
+    </div>
+
+    <div class="gallery-grid">
+        <div class="g-item">
+            <img src="images/469198192_18147971239353026_209342086656909687_n.jpg" alt="Taco tray with carnitas">
+        </div>
+        <div class="g-item">
+            <img src="images/493290989_1346900020152748_5592724891697304318_n.jpg" alt="Margarita cocktails">
+        </div>
+        <div class="g-item">
+            <img src="images/465088560_18144359401353026_296254371095648444_n.jpg" alt="Chili con carne with rice">
+        </div>
+    </div>
+
+    <div class="gallery-grid-bottom">
+        <div class="g-item-sm">
+            <img src="images/464223823_18143413972353026_7291319251125905297_n.jpg" alt="Michelada and appetizers">
+        </div>
+        <div class="g-item-sm">
+            <img src="images/480410693_1286360272873390_1248916817392410728_n.jpg" alt="Mexican food selection">
+        </div>
+    </div>
+</section>
+
+<!-- ─── HOURS & CONTACT ──────────────────────────────────────────────── -->
+<section class="info" id="info">
+    <div>
+        <span class="eyebrow">Работно време</span>
+        <h2 class="section-title">Отворено<br>всеки ден.</h2>
+        <table class="hours-table">
+            <tr><td>Понеделник</td><td>12:00 – 23:00</td></tr>
+            <tr><td>Вторник</td>   <td>12:00 – 23:00</td></tr>
+            <tr><td>Сряда</td>     <td>12:00 – 23:00</td></tr>
+            <tr><td>Четвъртък</td> <td>12:00 – 23:00</td></tr>
+            <tr><td>Петък</td>     <td>12:00 – 23:00</td></tr>
+            <tr><td>Събота</td>    <td>12:00 – 23:00</td></tr>
+            <tr><td>Неделя</td>    <td>12:00 – 23:00</td></tr>
+        </table>
+    </div>
+    <div>
+        <span class="eyebrow">Намери ни</span>
+        <h2 class="section-title">Sofia<br>Center.</h2>
+        <div class="contact-list">
+            <div class="c-item">
+                <div class="c-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                </div>
+                <div class="c-detail">
+                    <h4>Адрес</h4>
+                    <p>ул. „Цар Шишман" 22<br>1000 Sofia Center, Bulgaria</p>
+                </div>
+            </div>
+            <div class="c-item">
+                <div class="c-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.5 19.79 19.79 0 01.93 4.82 2 2 0 012.92 2.68h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 10.9a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                </div>
+                <div class="c-detail">
+                    <h4>Телефон</h4>
+                    <a href="tel:+359888222323">0888 222 323</a>
+                </div>
+            </div>
+            <div class="c-item">
+                <div class="c-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-linecap="round" stroke-width="2"/></svg>
+                </div>
+                <div class="c-detail">
+                    <h4>Instagram</h4>
+                    <a href="https://instagram.com/takotekabg" target="_blank" rel="noopener">@takotekabg</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── FOOTER ───────────────────────────────────────────────────────── -->
+<footer>
+    <span class="footer-brand">TAKOTEKA</span>
+    <p class="footer-copy">Demo website — not the official site of Такотека</p>
+    <div class="footer-social">
+        <a href="https://instagram.com/takotekabg" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+    </div>
+</footer>
+
+</body>
+</html>
